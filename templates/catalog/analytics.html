@@ -1,0 +1,75 @@
+﻿{% extends 'catalog/base.html' %}
+{% block content %}
+<h2 class="mb-4">📊 Аналитика каталога</h2>
+
+<!-- Общая статистика -->
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card text-white bg-primary mb-3">
+            <div class="card-body text-center">
+                <h5 class="card-title">Всего товаров</h5>
+                <h2>{{ total_products }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-success mb-3">
+            <div class="card-body text-center">
+                <h5 class="card-title">Общая стоимость</h5>
+                <h2>{{ total_cost|floatformat:2 }} ₽</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-info mb-3">
+            <div class="card-body text-center">
+                <h5 class="card-title">Средняя цена</h5>
+                <h2>{{ avg_price|floatformat:2 }} ₽</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-warning mb-3">
+            <div class="card-body text-center">
+                <h5 class="card-title">Мин / Макс цена</h5>
+                <h4>{{ min_price|floatformat:2 }} / {{ max_price|floatformat:2 }} ₽</h4>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Статистика по категориям -->
+<div class="card shadow-sm">
+    <div class="card-header bg-dark text-white">
+        <h4 class="mb-0">Детализация по категориям</h4>
+    </div>
+    <div class="card-body">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Категория</th>
+                    <th>Кол-во товаров</th>
+                    <th>Общая стоимость</th>
+                    <th>Средняя цена</th>
+                    <th>Мин. цена</th>
+                    <th>Макс. цена</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for cat in categories_stats %}
+                <tr>
+                    <td><strong>{{ cat.name }}</strong></td>
+                    <td>{{ cat.product_count }}</td>
+                    <td>{{ cat.total_category_cost|floatformat:2 }} ₽</td>
+                    <td>{{ cat.avg_category_price|floatformat:2 }} ₽</td>
+                    <td>{{ cat.min_category_price|floatformat:2 }} ₽</td>
+                    <td>{{ cat.max_category_price|floatformat:2 }} ₽</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="6" class="text-center">Нет данных</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
