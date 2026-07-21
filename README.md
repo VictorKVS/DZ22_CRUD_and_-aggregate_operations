@@ -70,7 +70,7 @@ cd DZ22_CRUD_and_aggregate_operations
 python -m venv venv
 venv\Scripts\activate  # Windows
 pip install django
-
+```
 2. Миграции и тестовые данные
 
 python manage.py migrate
